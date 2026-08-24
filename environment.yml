@@ -1,0 +1,15 @@
+name: khulna-flood-roads
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - geopandas>=1.0
+  - rasterio>=1.4
+  - shapely>=2.0
+  - pandas>=2.2
+  - numpy>=2.0
+  - matplotlib>=3.9
+  - pyogrio>=0.10
+  - requests>=2.32
+  - openpyxl>=3.1
+  - pytest>=8.3

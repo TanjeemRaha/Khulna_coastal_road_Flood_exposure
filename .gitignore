@@ -1,0 +1,26 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.matplotlib/
+
+# VS Code local settings
+.vscode/
+
+# Downloaded and generated geospatial data
+data/raw/**
+data/processed/**
+data/demo/**
+outputs/**
+
+# Keep the documented folder structure
+!data/raw/**/.gitkeep
+!data/processed/.gitkeep
+!data/demo/.gitkeep
+!outputs/**/.gitkeep
+
+# Temporary/partial downloads and logs
+*.part
+*.tmp
+*.log

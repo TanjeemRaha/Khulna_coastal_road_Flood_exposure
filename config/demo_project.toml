@@ -1,0 +1,38 @@
+[project]
+title = "DEMONSTRATION ONLY - Synthetic Khulna-like flood exposure"
+district_name = "Khulna"
+analysis_crs = "EPSG:32645"
+headline_depth_threshold_m = 0.0
+sensitivity_depth_thresholds_m = [0.10, 0.30, 0.50, 1.00]
+
+[paths]
+boundary_source_file = "data/demo/raw/boundary/demo_adm2.gpkg"
+roads_source_file = "data/demo/raw/roads/demo_roads.gpkg"
+raw_boundary_dir = "data/demo/raw/boundary"
+raw_roads_dir = "data/demo/raw/roads"
+raw_hazard_dir = "data/demo/raw/hazards"
+processed_dir = "data/demo/processed"
+scenario_catalog = "config/demo_scenarios.csv"
+rhd_reference_file = "data/demo/reference/rhd_roads.csv"
+output_dir = "outputs/demo"
+
+[sources]
+boundary_api_url = ""
+roads_zip_url = ""
+boundary_name_field = "shapeName"
+roads_layer = "roads"
+
+[roads]
+raw_class_field = "fclass"
+source_id_field = "osm_id"
+name_field = "name"
+reference_field = "ref"
+included_classes = [
+  "trunk", "primary", "secondary", "tertiary", "unclassified",
+  "residential", "service"
+]
+
+[processing]
+all_touched = true
+calculate_source_checksums = true
+depth_sanity_warning_m = 30.0

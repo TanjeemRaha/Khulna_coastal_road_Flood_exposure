@@ -1,0 +1,50 @@
+[project]
+title = "Screening-Level Coastal Flood Exposure of the Road Network in Khulna District, Bangladesh"
+district_name = "Khulna"
+# Khulna District is in WGS 84 / UTM zone 45N. All lengths are measured here.
+analysis_crs = "EPSG:32645"
+# Headline exposure means modeled depth strictly greater than 0 m.
+headline_depth_threshold_m = 0.0
+# Extra thresholds reveal how results change when very shallow water is excluded.
+sensitivity_depth_thresholds_m = [0.10, 0.30, 0.50, 1.00]
+
+[paths]
+# Leave the two source-file settings blank to use the documented downloads.
+boundary_source_file = ""
+roads_source_file = ""
+raw_boundary_dir = "data/raw/boundary"
+raw_roads_dir = "data/raw/roads"
+raw_hazard_dir = "data/raw/hazards"
+processed_dir = "data/processed"
+scenario_catalog = "config/scenarios.csv"
+rhd_reference_file = "data/reference/rhd_roads.csv"
+output_dir = "outputs"
+
+[sources]
+# geoBoundaries ADM2 is used for a reproducible district boundary.
+boundary_api_url = "https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/"
+# Geofabrik's free GIS export is OpenStreetMap data in an easy-to-read ZIP.
+roads_zip_url = "https://download.geofabrik.de/asia/bangladesh-latest-free.shp.zip"
+boundary_name_field = "shapeName"
+roads_layer = "gis_osm_roads_free_1"
+
+[roads]
+raw_class_field = "fclass"
+source_id_field = "osm_id"
+name_field = "name"
+reference_field = "ref"
+# Motor-vehicle road scope for the main denominator. Paths and footways are excluded.
+included_classes = [
+  "motorway", "motorway_link", "trunk", "trunk_link",
+  "primary", "primary_link", "secondary", "secondary_link",
+  "tertiary", "tertiary_link", "unclassified", "residential",
+  "living_street", "service", "road"
+]
+
+[processing]
+# Include every raster cell touched by the district edge when clipping.
+all_touched = true
+# Hash raw source files once, then reuse a size/timestamp-validated checksum cache.
+calculate_source_checksums = true
+# Warn if WRI depth exceeds this value; it often signals incorrect units/nodata.
+depth_sanity_warning_m = 30.0
